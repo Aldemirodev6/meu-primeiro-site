@@ -13,7 +13,7 @@ document.addEventListener("DOMContentLoaded", () => {
         root.dataset.theme = t;
         themeBtn.innerHTML = t === "dark" ? '<span class="control-symbol" aria-hidden="true">◐</span>' : '<span class="control-symbol" aria-hidden="true">☀</span>';
         themeBtn.setAttribute("aria-label", t === "dark" ? "Ativar tema claro" : "Ativar tema escuro");
-        $('meta[name="theme-color"]').content = t === "dark" ? "#06070f" : "#f5f6fc";
+        $('meta[name="theme-color"]').content = t === "dark" ? "#080707" : "#f7f5f3";
     };
     let saved = null;
     try { saved = localStorage.getItem("theme"); } catch (e) {}
@@ -30,6 +30,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const closeMenu = () => {
         navLinks.classList.remove("open");
         menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Abrir menu");
         menuToggle.innerHTML = '<span class="control-symbol" aria-hidden="true">☰</span>';
     };
     menuToggle.addEventListener("click", () => {
