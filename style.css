@@ -590,3 +590,34 @@ form input:focus, form textarea:focus { border-color: var(--pink); }
     .marquee-track { animation: none; }
     html { scroll-behavior: auto; }
 }
+
+
+/* Acabamento de contraste e elementos gráficos sem dependência de ícones externos. */
+.control-symbol { display: inline-grid; place-items: center; min-width: 1em; font-size: 20px; font-weight: 600; line-height: 1; }
+.menu-toggle .control-symbol { font-size: 22px; }
+.tech-chip { color: #f4f1ee; }
+.marquee span { color: #d5ccca; }
+.project-image-index {
+    position: absolute; top: 8%; left: 8%; z-index: 2;
+    color: var(--pink); font: 800 clamp(18px,2.4vw,30px)/1 var(--head);
+}
+.project-image-mark {
+    position: absolute; left: 9%; bottom: 13%; z-index: 2;
+    color: #f6f2ef; font: 800 clamp(22px,4vw,48px)/.92 var(--head);
+    letter-spacing: -.045em;
+}
+#backTop i { font-size: 0; font-style: normal; }
+#backTop i::before { content: "↑"; font: 700 22px/1 "DM Sans",sans-serif; }
+[data-theme="light"] .panel {
+    color: var(--text); background: rgba(255,255,255,.94);
+    border-color: rgba(90,25,32,.14);
+}
+[data-theme="light"] .project-card { background: #fff; }
+[data-theme="light"] .quote-card, [data-theme="light"] .service.featured {
+    background: linear-gradient(135deg,#fff0ef,#fff 76%);
+}
+[data-theme="light"] .gh-head { border-top-color: rgba(90,25,32,.16); }
+[data-theme="light"] .stats { border-top-color: rgba(90,25,32,.16); }
+[data-theme="light"] .nav-links a:hover, [data-theme="light"] .nav-links a.active {
+    background: rgba(197,27,45,.1);
+}
