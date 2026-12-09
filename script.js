@@ -11,7 +11,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const themeBtn = $("#themeToggle");
     const setTheme = (t) => {
         root.dataset.theme = t;
-        themeBtn.innerHTML = t === "dark" ? '<i class="fa-solid fa-moon"></i>' : '<i class="fa-solid fa-sun"></i>';
+        themeBtn.innerHTML = t === "dark" ? '<span class="control-symbol" aria-hidden="true">◐</span>' : '<span class="control-symbol" aria-hidden="true">☀</span>';
+        themeBtn.setAttribute("aria-label", t === "dark" ? "Ativar tema claro" : "Ativar tema escuro");
         $('meta[name="theme-color"]').content = t === "dark" ? "#06070f" : "#f5f6fc";
     };
     let saved = null;
@@ -29,12 +30,13 @@ document.addEventListener("DOMContentLoaded", () => {
     const closeMenu = () => {
         navLinks.classList.remove("open");
         menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+        menuToggle.innerHTML = '<span class="control-symbol" aria-hidden="true">☰</span>';
     };
     menuToggle.addEventListener("click", () => {
         const open = navLinks.classList.toggle("open");
         menuToggle.setAttribute("aria-expanded", String(open));
-        menuToggle.innerHTML = open ? '<i class="fa-solid fa-xmark"></i>' : '<i class="fa-solid fa-bars"></i>';
+        menuToggle.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+        menuToggle.innerHTML = open ? '<span class="control-symbol" aria-hidden="true">×</span>' : '<span class="control-symbol" aria-hidden="true">☰</span>';
     });
     $$("a", navLinks).forEach((a) => a.addEventListener("click", closeMenu));
 
